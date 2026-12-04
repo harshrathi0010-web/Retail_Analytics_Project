@@ -1,0 +1,20 @@
+[theme]
+base = "light"
+primaryColor = "#0969da"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f6f8fa"
+textColor = "#1F2328"
+borderColor = "#d0d7de"
+greenColor = "#1a7f37"
+orangeColor = "#bf8700"
+redColor = "#cf222e"
+blueColor = "#0969da"
+chartCategoricalColors = ["#0969da", "#1a7f37", "#8250df", "#bf8700", "#cf222e", "#bf3989", "#57606a"]
+dataframeBorderColor = "#d0d7de"
+dataframeHeaderBackgroundColor = "#f6f8fa"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

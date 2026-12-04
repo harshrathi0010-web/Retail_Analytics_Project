@@ -1,0 +1,183 @@
+// ============================================================================
+// Power BI DAX Measures — Retail Customer Analytics & Repeat Purchase Prediction
+// Single source of truth aligned with Python src/clean_data.py & BRD Section 13
+// Source Currency: GBP (£) — Do NOT relabel as INR
+// ============================================================================
+
+// --- 1. Core Sales & Revenue Measures (Page 1: Sales Overview) ---
+
+Gross Sales =
+CALCULATE(
+    SUMX(
+        fact_sales,
+        fact_sales[Quantity] * fact_sales[Price]
+    ),
+    fact_sales[IsValidSale] = TRUE()
+)
+
+Product Only Sales =
+CALCULATE(
+    SUMX(
+        fact_sales,
+        fact_sales[Quantity] * fact_sales[Price]
+    ),
+    fact_sales[IsProductSale] = TRUE()
+)
+
+Returns Value =
+CALCULATE(
+    SUMX(
+        fact_sales,
+        fact_sales[Quantity] * fact_sales[Price]
+    ),
+    fact_sales[IsReturn] = TRUE()
+)
+
+Net Sales =
+[Gross Sales] + [Returns Value]
+
+Return Rate % =
+DIVIDE(
+    ABS([Returns Value]),
+    [Gross Sales],
+    0
+)
+
+Valid Orders =
+CALCULATE(
+    DISTINCTCOUNT(fact_sales[Invoice]),
+    fact_sales[IsValidSale] = TRUE()
+)
+
+Units Sold =
+CALCULATE(
+    SUM(fact_sales[Quantity]),
+    fact_sales[IsValidSale] = TRUE()
+)
+
+Average Order Value =
+DIVIDE(
+    [Gross Sales],
+    [Valid Orders],
+    0
+)
+
+Active Customers =
+CALCULATE(
+    DISTINCTCOUNT(fact_sales[CustomerID]),
+    fact_sales[IsValidSale] = TRUE(),
+    NOT ISBLANK(fact_sales[CustomerID])
+)
+
+Unidentified Guest Sales =
+CALCULATE(
+    SUMX(
+        fact_sales,
+        fact_sales[Quantity] * fact_sales[Price]
+    ),
+    fact_sales[IsValidSale] = TRUE(),
+    ISBLANK(fact_sales[CustomerID])
+)
+
+// --- 2. Customer Behavior & RFM Measures (Page 2: Customer Behavior) ---
+
+Total Identified Customers =
+COUNTROWS(
+    FILTER(
+        dim_customers,
+        dim_customers[LifetimeOrders] > 0
+    )
+)
+
+Repeat Customers =
+CALCULATE(
+    DISTINCTCOUNT(dim_customers[CustomerID]),
+    dim_customers[IsRepeatCustomer] = TRUE()
+)
+
+One-Time Customers =
+CALCULATE(
+    DISTINCTCOUNT(dim_customers[CustomerID]),
+    dim_customers[LifetimeOrders] = 1
+)
+
+Repeat Rate =
+DIVIDE(
+    [Repeat Customers],
+    [Total Identified Customers],
+    0
+)
+
+Median Recency Days =
+MEDIANX(
+    FILTER(dim_customers, dim_customers[LifetimeOrders] > 0),
+    dim_customers[RFM_RecencyDays]
+)
+
+Median Customer Lifetime Spend =
+MEDIANX(
+    FILTER(dim_customers, dim_customers[LifetimeOrders] > 0),
+    dim_customers[LifetimeGrossSales]
+)
+
+// --- 3. ML Prediction Measures (Page 3: Predictions) ---
+
+Scored Customers =
+COUNTROWS(predictions)
+
+Predicted Repeat Buyers =
+CALCULATE(
+    COUNTROWS(predictions),
+    predictions[predicted_label] = 1
+)
+
+Predicted Repeat Rate =
+DIVIDE(
+    [Predicted Repeat Buyers],
+    [Scored Customers],
+    0
+)
+
+Avg Repeat Probability =
+AVERAGE(predictions[repeat_purchase_probability])
+
+High Band Customers =
+CALCULATE(
+    COUNTROWS(predictions),
+    predictions[score_band] = "High (>=0.70)"
+)
+
+Medium Band Customers =
+CALCULATE(
+    COUNTROWS(predictions),
+    predictions[score_band] = "Medium (0.40-0.69)"
+)
+
+Low Band Customers =
+CALCULATE(
+    COUNTROWS(predictions),
+    predictions[score_band] = "Low (<0.40)"
+)
+
+// --- 4. Observed Holdout Evaluation Measures (From Separate evaluation_outcomes / model_metrics) ---
+
+Holdout Best ROC AUC =
+CALCULATE(
+    MAX(model_metrics[roc_auc]),
+    model_metrics[split] = "test",
+    model_metrics[model] = "LogisticRegression (Val-Tuned Threshold)"
+)
+
+Holdout Best PR AUC =
+CALCULATE(
+    MAX(model_metrics[pr_auc]),
+    model_metrics[split] = "test",
+    model_metrics[model] = "LogisticRegression (Val-Tuned Threshold)"
+)
+
+Holdout F1 Score =
+CALCULATE(
+    MAX(model_metrics[f1]),
+    model_metrics[split] = "test",
+    model_metrics[model] = "LogisticRegression (Val-Tuned Threshold)"
+)

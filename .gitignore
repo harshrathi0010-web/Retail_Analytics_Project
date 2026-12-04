@@ -5,3 +5,5 @@ __pycache__/
 sales_df.csv
 retail_data.csv
 report_data.csv
+*.parquet
+data/report_data/fact_sales.csv

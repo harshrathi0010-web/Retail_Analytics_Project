@@ -1,0 +1,12 @@
+model,split,positive_prevalence,roc_auc,pr_auc,precision,recall,f1,threshold
+LogisticRegression,validation,0.5006,0.7535,0.7827,0.7362,0.589,0.6544,0.5
+HistGradientBoosting,validation,0.5006,0.7502,0.781,0.7603,0.5552,0.6418,0.5
+RandomForest,validation,0.5006,0.7487,0.7806,0.7469,0.583,0.6549,0.5
+RecencyRuleBaseline,validation,0.5006,0.6587,0.6228,0.5646,0.831,0.6723,0.5
+MajorityBaseline,validation,0.5006,0.5,0.5006,0.0,0.0,0.0,0.5
+LogisticRegression (Val-Tuned Threshold),test,0.615,0.734,0.8277,0.7335,0.7425,0.738,0.36
+LogisticRegression,test,0.615,0.734,0.8277,0.8098,0.5606,0.6625,0.5
+HistGradientBoosting,test,0.615,0.7288,0.8269,0.822,0.5108,0.6301,0.5
+RandomForest,test,0.615,0.7287,0.8259,0.8073,0.5541,0.6572,0.5
+RecencyRuleBaseline,test,0.615,0.6576,0.7273,0.6897,0.7636,0.7248,0.5
+MajorityBaseline,test,0.615,0.5,0.615,0.0,0.0,0.0,0.5

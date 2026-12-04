@@ -1,0 +1,19 @@
+[
+  "recency_days",
+  "tenure_days",
+  "purchase_span_days",
+  "frequency",
+  "monetary",
+  "avg_order_value",
+  "max_order_value",
+  "avg_items_per_order",
+  "n_unique_products",
+  "avg_unit_price",
+  "avg_days_between_orders",
+  "orders_last_30d",
+  "spend_last_30d",
+  "orders_last_90d",
+  "spend_last_90d",
+  "return_events_180d",
+  "is_uk"
+]

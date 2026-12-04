@@ -1,0 +1,81 @@
+{
+  "best_model": "LogisticRegression",
+  "validation_snapshot": "2011-06-01",
+  "test_snapshot": "2011-09-09",
+  "optimal_threshold_from_validation": 0.36,
+  "test_metrics_at_0_50": {
+    "positive_prevalence": 0.615,
+    "roc_auc": 0.734,
+    "pr_auc": 0.8277,
+    "precision": 0.8098,
+    "recall": 0.5606,
+    "f1": 0.6625,
+    "threshold": 0.5
+  },
+  "test_metrics_at_tuned_threshold": {
+    "positive_prevalence": 0.615,
+    "roc_auc": 0.734,
+    "pr_auc": 0.8277,
+    "precision": 0.7335,
+    "recall": 0.7425,
+    "f1": 0.738,
+    "threshold": 0.36
+  },
+  "confusion_matrix_at_0_50": [
+    [
+      845,
+      225
+    ],
+    [
+      751,
+      958
+    ]
+  ],
+  "confusion_matrix_at_tuned_threshold": [
+    [
+      609,
+      461
+    ],
+    [
+      440,
+      1269
+    ]
+  ],
+  "split_summary": {
+    "train_snapshots": [
+      "2010-06-01",
+      "2010-09-01",
+      "2010-12-01",
+      "2011-03-01"
+    ],
+    "validation_snapshot": "2011-06-01",
+    "test_snapshot": "2011-09-09",
+    "history_days": 180,
+    "label_days": 90,
+    "splits": {
+      "train": {
+        "rows": 12328,
+        "unique_customers": 4522,
+        "positive_count": 5821,
+        "positive_prevalence": 0.4722
+      },
+      "validation": {
+        "rows": 2659,
+        "unique_customers": 2659,
+        "positive_count": 1331,
+        "positive_prevalence": 0.5006
+      },
+      "test": {
+        "rows": 2779,
+        "unique_customers": 2779,
+        "positive_count": 1709,
+        "positive_prevalence": 0.615
+      }
+    },
+    "customer_overlap": {
+      "train_and_validation": 2262,
+      "train_and_test": 2064,
+      "validation_and_test": 2126
+    }
+  }
+}

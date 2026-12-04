@@ -1,0 +1,8 @@
+Stage,Rows,Revenue_GBP,Notes
+1. Raw Combined Workbook,1067371,,combined_csv (retail_data.csv)
+2. After Exact Dedup,1033036,,"Removed 34,335 exact duplicates"
+3. Valid Positive Sales (All),1007913,20476260.45,~IsCancellation & Quantity>0 & Price>0
+4. Returns / Cancellations,22497,-1462050.61,Invoice starts with C or Quantity<0
+5. Other (Price<=0 / Write-offs),2626,0.0,Neither valid sale nor return
+6. Valid Sales - Missing CustomerID,228488,3101456.18,Retained in aggregate sales; excluded from customer ML
+7. Valid Sales - Known CustomerID,779425,17374804.27,Eligible for RFM and customer-level ML
